@@ -28,13 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             openFileDialog = new OpenFileDialog();
             statusStrip = new StatusStrip();
             menuStrip = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
             openToolStripMenuItem = new ToolStripMenuItem();
+            selectToolStripMenuItem = new ToolStripMenuItem();
+            layerToolStripMenuItem = new ToolStripMenuItem();
+            cHILDToolStripMenuItem1 = new ToolStripMenuItem();
             propertyGrid = new PropertyGrid();
+            splitContainer = new SplitContainer();
+            isoMap = new IsoMap();
             menuStrip.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
+            splitContainer.Panel1.SuspendLayout();
+            splitContainer.Panel2.SuspendLayout();
+            splitContainer.SuspendLayout();
             SuspendLayout();
             // 
             // openFileDialog
@@ -44,18 +54,18 @@
             // 
             // statusStrip
             // 
-            statusStrip.Location = new Point(0, 610);
+            statusStrip.Location = new Point(0, 593);
             statusStrip.Name = "statusStrip";
-            statusStrip.Size = new Size(861, 22);
+            statusStrip.Size = new Size(849, 22);
             statusStrip.TabIndex = 0;
             statusStrip.Text = "statusStrip1";
             // 
             // menuStrip
             // 
-            menuStrip.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem });
+            menuStrip.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, selectToolStripMenuItem });
             menuStrip.Location = new Point(0, 0);
             menuStrip.Name = "menuStrip";
-            menuStrip.Size = new Size(861, 24);
+            menuStrip.Size = new Size(849, 24);
             menuStrip.TabIndex = 1;
             menuStrip.Text = "menuStrip1";
             // 
@@ -73,21 +83,69 @@
             openToolStripMenuItem.Text = "&Open...";
             openToolStripMenuItem.Click += openToolStripMenuItem_Click;
             // 
+            // selectToolStripMenuItem
+            // 
+            selectToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { layerToolStripMenuItem });
+            selectToolStripMenuItem.Name = "selectToolStripMenuItem";
+            selectToolStripMenuItem.Size = new Size(50, 20);
+            selectToolStripMenuItem.Text = "&Select";
+            // 
+            // layerToolStripMenuItem
+            // 
+            layerToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { cHILDToolStripMenuItem1 });
+            layerToolStripMenuItem.Name = "layerToolStripMenuItem";
+            layerToolStripMenuItem.Size = new Size(180, 22);
+            layerToolStripMenuItem.Text = "&Layer";
+            // 
+            // cHILDToolStripMenuItem1
+            // 
+            cHILDToolStripMenuItem1.Name = "cHILDToolStripMenuItem1";
+            cHILDToolStripMenuItem1.Size = new Size(180, 22);
+            cHILDToolStripMenuItem1.Text = "-";
+            // 
             // propertyGrid
             // 
             propertyGrid.BackColor = SystemColors.Control;
             propertyGrid.Dock = DockStyle.Fill;
-            propertyGrid.Location = new Point(0, 24);
+            propertyGrid.Location = new Point(0, 0);
             propertyGrid.Name = "propertyGrid";
-            propertyGrid.Size = new Size(861, 586);
+            propertyGrid.Size = new Size(283, 569);
             propertyGrid.TabIndex = 2;
+            // 
+            // splitContainer
+            // 
+            splitContainer.Dock = DockStyle.Fill;
+            splitContainer.Location = new Point(0, 24);
+            splitContainer.Name = "splitContainer";
+            // 
+            // splitContainer.Panel1
+            // 
+            splitContainer.Panel1.Controls.Add(propertyGrid);
+            // 
+            // splitContainer.Panel2
+            // 
+            splitContainer.Panel2.Controls.Add(isoMap);
+            splitContainer.Size = new Size(849, 569);
+            splitContainer.SplitterDistance = 283;
+            splitContainer.TabIndex = 3;
+            // 
+            // isoMap
+            // 
+            isoMap.Camp = null;
+            isoMap.Dock = DockStyle.Fill;
+            isoMap.Location = new Point(0, 0);
+            isoMap.Name = "isoMap";
+            isoMap.Offset = (PointF)resources.GetObject("isoMap.Offset");
+            isoMap.Size = new Size(562, 569);
+            isoMap.TabIndex = 0;
+            isoMap.Zoom = 0.01F;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(861, 632);
-            Controls.Add(propertyGrid);
+            ClientSize = new Size(849, 615);
+            Controls.Add(splitContainer);
             Controls.Add(statusStrip);
             Controls.Add(menuStrip);
             MainMenuStrip = menuStrip;
@@ -95,6 +153,10 @@
             Text = "IsoCamp";
             menuStrip.ResumeLayout(false);
             menuStrip.PerformLayout();
+            splitContainer.Panel1.ResumeLayout(false);
+            splitContainer.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer).EndInit();
+            splitContainer.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -107,5 +169,10 @@
         private ToolStripMenuItem fileToolStripMenuItem;
         private ToolStripMenuItem openToolStripMenuItem;
         private PropertyGrid propertyGrid;
+        private SplitContainer splitContainer;
+        private IsoMap isoMap;
+        private ToolStripMenuItem selectToolStripMenuItem;
+        private ToolStripMenuItem layerToolStripMenuItem;
+        private ToolStripMenuItem cHILDToolStripMenuItem1;
     }
 }

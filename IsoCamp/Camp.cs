@@ -7,13 +7,17 @@ namespace IsoCamp
     public class Camp
     {
         [JsonPropertyName("event")]
-        public Event? Event { get; set; }
+        public Event? Events { get; set; }
         [JsonPropertyName("layers")]
         public List<Layer>? Layers { get; set; }
         [JsonPropertyName("groups")]
         public List<Group>? Groups { get; set; }
         [JsonPropertyName("tents")]
         public List<Tent>? Tents { get; set; }
+
+        public IEnumerable<Tent>? TentsByLayer(int eventId, int layerId)
+            => Tents?.Where(tent => tent.LayerId == layerId && tent.EventId == eventId);
+        
     }
     public class Base
     {
@@ -51,6 +55,8 @@ namespace IsoCamp
         public Color Color { get; set; }
         [JsonPropertyName("short_code")]
         public string? ShortCode { get; set; }
+
+        public override string ToString() => ShortCode ?? "";
     }
 
     [TypeConverter(typeof(ExpandableObjectConverter))]
@@ -60,6 +66,8 @@ namespace IsoCamp
         public int Id { get; set; }
         [JsonPropertyName("event_id")]
         public int EventId { get; set; }
+        [JsonPropertyName("layer_id")]
+        public int LayerId { get; set; }
         [JsonPropertyName("camping_group_id")]
         public int? GroupId { get; set; }
         [JsonPropertyName("lat")]
@@ -94,5 +102,11 @@ namespace IsoCamp
         public float AwningWidth { get; set; }
         [JsonPropertyName("awning_depth")]
         public float AwningDepth { get; set; }
+
+        public string GetFullCode(Camp camp)
+        {
+            Group? group = camp.Groups.FirstOrDefault(group => group.Id == GroupId);
+            return $"{group}{TentCode}";
+        }
     }
 }
